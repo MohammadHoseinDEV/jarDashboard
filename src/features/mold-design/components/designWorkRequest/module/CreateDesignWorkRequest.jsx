@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import CreateDesignWorkRequestJsx from '../template/CreateDesignWorkRequestJsx';
 import { useGetProfile } from '../../../../../hooks/profile/profile';
 import { toast } from 'react-toastify';
 import { useCreateDesignWorkRequest } from '../../../Api/designWorkRequest';
+import CreateDesignWorkRequestJsx from '../template/CreateDesignWorkRequestJsx';
 
 const initialState = {
   requestingUnit: '',
   requestDate: '',
   requestTime: '',
-  requestTime2: '',
+  requestTime2: '00:00:00',
   requestDescription: '',
   hasAttachment: true,
   priority: 3,
@@ -25,13 +25,14 @@ function CreateDesignWorkRequest({ openCreateModal, setOpenCreateModal }) {
     setOpenCreateModal(false);
     setForm(initialState);
   };
+
   const { data: profile, isLoading: profileLoading } = useGetProfile();
   const createReport = useCreateDesignWorkRequest();
 
   const submitHandler = (e) => {
     e.preventDefault();
 
-    if (!form.formDate) {
+    if (!form.requestDate) {
       toast.warning('لطفا تاریخ را انتخاب کنید');
       return;
     }

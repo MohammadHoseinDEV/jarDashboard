@@ -97,8 +97,6 @@ function CreateProducts() {
     isError,
   } = useGetProducts({ page, pageSize, search });
 
-  console.log(products);
-
   const totalPages = products?.totalPages ?? 1;
 
   const filteredData = products?.items;
@@ -149,7 +147,7 @@ function CreateProducts() {
             </div>
           </div>
           {/* Add Reports & Excel */}
-          <div className="mx-2 mt-1 flex items-center justify-between max-md:hidden">
+          <div className="mx-2 mt-1 grid grid-cols-2 gap-5 max-md:hidden">
             <div className="flex items-center pt-2 text-white">
               <button
                 onClick={openCreate}
@@ -167,7 +165,19 @@ function CreateProducts() {
                 </p>
               </button>
             </div>
-            <div className="flex items-center justify-end space-x-2 pt-2 pl-5 opacity-0">
+            <div className="grid items-center justify-end">
+              <input
+                type="text"
+                value={search}
+                placeholder="جستجو..."
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                }}
+                className="w-[30vh] rounded-[10px] border border-white/20 bg-[#07090f] py-2 placeholder:pr-2 placeholder:text-white/50"
+              />
+            </div>
+
+            {/* <div className="hidden items-center justify-end space-x-2 pt-2 pl-5">
               <button className="flex items-center justify-center rounded-[10px] bg-[#0e1117] px-4 py-2 text-[13px] text-white/70">
                 <FaDownload />
                 <span className="pr-2">خروجی اکسل</span>
@@ -176,7 +186,7 @@ function CreateProducts() {
                 <FaFilter />
                 <span className="pr-2">فیلتر پیشرفته</span>
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
         {/* data reports */}

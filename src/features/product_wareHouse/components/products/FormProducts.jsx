@@ -1,13 +1,9 @@
-import { useEffect, useState } from 'react';
-
 import { useGetProfile } from '../../../../hooks/profile/profile';
 import { useShowSignutare } from '../../Api/productsApi';
 import { toShamsi } from '../../../../Time/date';
 import API_HOST from '../../../../../API/api';
 
 import logo from '../../../../assets/images/kaveh.png';
-import close from '../../../../assets/images/close.png';
-import { CloudSnow } from 'lucide-react';
 
 function FormProducts({
   openForm,
@@ -32,6 +28,10 @@ function FormProducts({
 
   const showSignature = useShowSignutare();
 
+  const firstMaterial = seledtedProducts?.packagingMaterials?.[0];
+  const otherMaterials =
+    seledtedProducts?.packagingMaterials?.slice(1, 13) ?? [];
+
   return (
     <div>
       <div
@@ -48,7 +48,7 @@ function FormProducts({
         <div
           className={`relative transform rounded-[15px] bg-white p-3 text-white shadow-2xl transition-all duration-300 ${
             openForm
-              ? 'max-3xl:scale-60 5xl:scale-110 translate-y-0 scale-75 opacity-100 max-2xl:scale-55 max-md:ml-9 max-md:scale-45 print:mx-auto print:scale-90 print:shadow-none '
+              ? 'max-3xl:scale-60 5xl:scale-110 translate-y-0 scale-75 opacity-100 max-2xl:scale-55 max-md:ml-9 max-md:scale-45 print:mx-auto print:scale-88 print:shadow-none '
               : '-translate-y-10 scale-0 opacity-0'
           }`}
         >
@@ -142,7 +142,10 @@ function FormProducts({
                       </p>
                     </div>
                     <div className="border-l text-center" dir="ltr">
-                      <p className="flex h-[30px] items-center justify-center border-b pl-1 font-[AvenirLTProMedium] text-[13px]">
+                      <p
+                        dir="rtl"
+                        className="flex h-[30px] items-center justify-center border-b pl-1 font-[AvenirLTProMedium] text-[13px]"
+                      >
                         {seledtedProducts?.productCode}
                       </p>
                       <p className="flex h-[30px] items-center justify-center border-b pl-1 font-[AvenirLTProMedium] text-[13px]">
@@ -172,7 +175,7 @@ function FormProducts({
                         {seledtedProducts?.weight ||
                         seledtedProducts?.weightTolerance !== 0 ? (
                           <span>
-                            {`${seledtedProducts?.weight} ± ${seledtedProducts?.weightTolerance}   cc`}
+                            {`${seledtedProducts?.weight} ± ${seledtedProducts?.weightTolerance}   gr`}
                           </span>
                         ) : (
                           ''
@@ -362,7 +365,7 @@ function FormProducts({
                     UNIT
                   </p>
                   <p className="flex h-11 items-center justify-center border-b">
-                    {seledtedProducts?.packagingMaterials[0]?.unit}
+                    {firstMaterial?.unit}
                   </p>
                 </div>
                 {/* QUANTITY */}
@@ -371,7 +374,7 @@ function FormProducts({
                     QUANTITY
                   </p>
                   <p className="flex h-11 items-center justify-center border-r border-b font-[AvenirLTProMedium]">
-                    {seledtedProducts?.packagingMaterials[0]?.quantity}
+                    {firstMaterial?.quantity}
                   </p>
                 </div>
                 {/* DIMENSIONS */}
@@ -383,7 +386,7 @@ function FormProducts({
                     dir="ltr"
                     className="flex h-11 items-center justify-center border-r border-b pl-1 font-[AvenirLTProMedium] text-[13px]"
                   >
-                    {seledtedProducts?.packagingMaterials[0]?.dimensions}
+                    {firstMaterial?.dimensions}
                   </p>
                 </div>
                 {/* QUALITY */}
@@ -396,100 +399,96 @@ function FormProducts({
                     dir="ltr"
                   >
                     <p className="space-x-1 text-[12px]">
-                      {seledtedProducts?.packagingMaterials[0]?.materialType ? (
-                        <span>TYPE :</span>
-                      ) : (
-                        ''
-                      )}
-                      <span>
-                        {seledtedProducts?.packagingMaterials[0]?.materialType}
-                      </span>
+                      {firstMaterial?.materialType ? <span>TYPE :</span> : ''}
+                      <span>{firstMaterial?.materialType}</span>
                     </p>
                     <p className="space-x-1 text-[12px]">
-                      <span>
-                        {seledtedProducts?.packagingMaterials[0]?.quality || ''}
-                      </span>
+                      <span>{firstMaterial?.quality || ''}</span>
                     </p>
                   </div>
                 </div>
                 {/* MATERIAL */}
-
                 <div className="w-[200px] text-center">
                   <p className="border-r border-b bg-black/20 py-1 font-[SamimBold] text-[13px]">
                     MATERIAL
                   </p>
 
                   <p className="flex h-11 items-center justify-end border-r border-b py-4 pl-1 text-left text-[12px]">
-                    {seledtedProducts?.packagingMaterials[0]?.materialName}
+                    {firstMaterial?.materialName}
                   </p>
                 </div>
               </div>
-              {Array.from({ length: 12 }).map((_, index) => {
-                const item = seledtedProducts?.packagingMaterials?.slice(
-                  1,
-                  13
-                )?.[index];
-                return (
-                  <div key={index} className="flex h-8 text-left text-[13px]">
-                    <p className="flex w-[100px] items-center justify-center border-b">
-                      {item?.unit}
-                    </p>
-                    <p className="flex w-[75px] items-center justify-center border-r border-b font-[AvenirLTProMedium]">
-                      {item?.quantity}
-                    </p>
-                    <p
-                      className="flex w-40 items-center justify-center border-r border-b font-[AvenirLTProMedium]"
-                      dir="ltr"
-                    >
-                      {item?.dimensions}
-                    </p>
-                    <p className="flex w-[310px] items-center justify-end border-r border-b pl-1 font-[AvenirLTProMedium]">
-                      {item?.quality}
-                    </p>
-                    <p className="flex w-[199px] items-center justify-end border-r border-b pl-1">
-                      {item?.materialName}
-                    </p>
-                  </div>
-                );
-              })}
 
-              <div className="flex h-7">
-                <p className="flex w-[110px] items-center justify-center border-b bg-black/20 font-[SamimBold] text-[12px]">
-                  Customer
+              {/* Other materials: only as many rows as exist (max 12) */}
+              {otherMaterials.map((item, index) => (
+                <div
+                  key={item?.id ?? index}
+                  className="flex h-8 text-left text-[13px]"
+                >
+                  <p className="flex w-[100px] items-center justify-center border-b">
+                    {item?.unit}
+                  </p>
+                  <p
+                    dir="ltr"
+                    className="flex w-[75px] items-center justify-center border-r border-b font-[AvenirLTProMedium]"
+                  >
+                    {item?.quantity}
+                  </p>
+                  <p
+                    className="flex w-40 items-center justify-center border-r border-b font-[AvenirLTProMedium]"
+                    dir="ltr"
+                  >
+                    {item?.dimensions}
+                  </p>
+                  <p
+                    dir="ltr"
+                    className="flex w-[310px] items-center justify-start border-r border-b pl-1 font-[AvenirLTProMedium]"
+                  >
+                    {item?.quality}
+                  </p>
+                  <p className="flex w-[199px] items-center justify-end border-r border-b pl-1">
+                    {item?.materialName}
+                  </p>
+                </div>
+              ))}
+
+              <div className="grid h-7 grid-cols-8">
+                <p className="col-span-2 flex items-center justify-center border-b bg-black/20 font-[SamimBold] text-[12px]">
+                  Customer/Sales Approval
                 </p>
-                <p className="flex w-[220px] items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]">
+                <p className="col-span-2 flex items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]">
                   Department manager
                 </p>
-                <p className="flex w-[220px] items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]">
+                <p className="flex items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]">
                   Manufacturer
                 </p>
-                <p className="flex w-[130px] items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]">
+                <p className="flex items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]">
                   APPROVED BY
                 </p>
                 <p
                   dir="ltr"
-                  className="flex w-[250px] items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]"
+                  className="col-span-2 flex items-center justify-center border-r border-b bg-black/20 font-[SamimBold] text-[12px]"
                 >
                   PREPARD BY
                 </p>
               </div>
-              <div className="flex">
-                <div className="w-[110px]">
+              <div className="grid grid-cols-8">
+                <div className="col-span-2">
                   <p className="flex h-8 items-center justify-center border-b"></p>
                   <p className="flex h-17 items-center justify-center"></p>
                 </div>
                 {/* Manufacturer */}
-                <div className="w-[220px] border-r">
+                <div className="col-span-2 border-r">
                   <p className="flex h-8 items-center justify-center border-b"></p>
                   <p className="flex h-17 items-center justify-center"></p>
                 </div>
                 {/* Department  manager */}
-                <div className="w-[220px] border-r">
+                <div className="] border-r">
                   <p className="flex h-8 items-center justify-center border-b"></p>
                   <p className="flex h-17 items-center justify-center"></p>
                 </div>
                 {/* APPROVED BY */}
-                <div className="w-[130px] border-r">
+                <div className="border-r">
                   <p className="flex h-8 items-center justify-center border-b">
                     Date
                   </p>
@@ -498,7 +497,7 @@ function FormProducts({
                   </p>
                 </div>
                 {/* PREPARD BY */}
-                <div className="flex h-25 w-[250px] justify-end border-r text-left">
+                <div className="col-span-2 flex h-25 justify-end border-r text-left">
                   <div className="w-[70%]">
                     <p className="flex h-8 items-center justify-center border-b">
                       {seledtedProducts?.preparedBy}
@@ -512,13 +511,13 @@ function FormProducts({
                   </div>
                   <div className="w-[30%] border-r">
                     <p className="flex h-8 items-center justify-end border-b px-1">
-                      : Name
+                      Name
                     </p>
                     <p className="flex h-9 items-center justify-end border-b px-1">
-                      : Rev
+                      Rev
                     </p>
                     <p className="flex h-8 items-center justify-end px-1">
-                      : Date
+                      Date
                     </p>
                   </div>
                 </div>

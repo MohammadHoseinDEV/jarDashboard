@@ -54,7 +54,7 @@ function Table({
                   {normalizeTime(e.requestTime)}
                 </p>
               </td>
-              <td className="5xl:text-[28px] border-b border-white/20 font-[AvenirLTProBook] text-white max-2xl:text-[12px]">
+              <td className="5xl:text-[28px] border-b border-white/20 font-[Vazirmatn] text-white max-2xl:text-[12px]">
                 {e?.requestingUnit ?? '--'}
               </td>
 

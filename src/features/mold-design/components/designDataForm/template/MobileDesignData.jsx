@@ -20,6 +20,7 @@ function MobileDesignData({
   askDelete,
   setSelectedDesign,
   setOpenForm,
+  
 }) {
   return (
     <div>

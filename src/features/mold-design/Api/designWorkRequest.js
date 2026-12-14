@@ -80,3 +80,97 @@ export const useDeleteDesignWorkRequest = () => {
   });
   return deleteReport;
 };
+
+export const useCreateSignRequester = () => {
+  const { token } = useSelector((state) => state.auth);
+  const queryclient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, signaturePassword }) => {
+      return await axios.post(
+        `${BASE_API}/${id}/sign/requester`,
+        { signaturePassword },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+    },
+    onSuccess: () => {
+      toast.success('امضاء با موفقیت ثبت شد');
+      queryclient.invalidateQueries({ queryKey: ['work'] });
+    },
+    onError: (e) => {
+      toast.error(e?.response?.data?.message || 'خطا در ثبت امضاء  ');
+    },
+  });
+};
+
+export const useCreateSignManager = () => {
+  const { token } = useSelector((state) => state.auth);
+  const queryclient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, signaturePassword }) => {
+      return await axios.post(
+        `${BASE_API}/${id}/sign/manager`,
+        { signaturePassword },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+    },
+    onSuccess: () => {
+      toast.success('امضاء با موفقیت ثبت شد');
+      queryclient.invalidateQueries({ queryKey: ['work'] });
+    },
+    onError: (e) => {
+      toast.error(e?.response?.data?.message || 'خطا در ثبت امضاء  ');
+    },
+  });
+};
+
+export const useCreateSignDesignSupervisor = () => {
+  const { token } = useSelector((state) => state.auth);
+  const queryclient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, signaturePassword }) => {
+      return await axios.post(
+        `${BASE_API}/${id}/sign/design-supervisor`,
+        { signaturePassword },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+    },
+    onSuccess: () => {
+      toast.success('امضاء با موفقیت ثبت شد');
+      queryclient.invalidateQueries({ queryKey: ['work'] });
+    },
+    onError: (e) => {
+      console.log('SIGN ERROR:', {
+        status: e?.response?.status,
+        data: e?.response?.data,
+        message: e?.message,
+      });
+
+      toast.error(e?.response?.data?.message || 'خطا در ثبت امضاء');
+    },
+  });
+};
+
+export const useCreateSignReceiver = () => {
+  const { token } = useSelector((state) => state.auth);
+  const queryclient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, signaturePassword }) => {
+      return await axios.post(
+        `${BASE_API}/${id}/sign/receiver`,
+        { signaturePassword },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+    },
+    onSuccess: () => {
+      toast.success('امضاء با موفقیت ثبت شد');
+      queryclient.invalidateQueries({ queryKey: ['work'] });
+    },
+    onError: (e) => {
+      toast.error(e?.response?.data?.message || 'خطا در ثبت امضاء  ');
+    },
+  });
+};

@@ -93,7 +93,7 @@ function CreateDesignMeeting({ openCreateModal, setOpenCreateModal }) {
     const none = { id: '', name: 'انتخاب  محصول' };
     return [
       none,
-      ...(product ?? []).map((p) => ({
+      ...(product?.items ?? []).map((p) => ({
         id: p.id,
         name: p.productName,
         code: p.productCode,

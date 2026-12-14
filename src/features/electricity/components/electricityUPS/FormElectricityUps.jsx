@@ -256,7 +256,6 @@ function FormElectricityUps({
             <div className="mx-2 grid min-h-60 grid-cols-3 border-l">
               {rows.map((m, index) => (
                 <div key={index} className="flex">
-                  {/* یا عرض مناسب دیگر */}
                   <p className="col-span-1 flex w-[60px] items-center justify-center border-r border-b border-l font-[AvenirLTProBook]">
                     {index + 1 || ''}
                   </p>

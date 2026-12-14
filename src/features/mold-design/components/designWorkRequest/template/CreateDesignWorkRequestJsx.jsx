@@ -311,6 +311,23 @@ function CreateDesignWorkRequestJsx({
           </label>
         </div>
       </form>
+      <div className="mt-4 flex items-center justify-end gap-3 border-t-2 border-white/30 pt-4">
+        <button
+          type="button"
+          onClick={closeHandler}
+          className="5xl:text-[25px] cursor-pointer rounded-xl bg-white/10 px-5 py-3 font-[SamimBold] text-[16px] transition hover:bg-white/20 max-2xl:text-[14px]"
+        >
+          انصراف
+        </button>
+
+        <button
+          type="submit"
+          form="workRequest"
+          className="5xl:text-[25px] cursor-pointer rounded-xl bg-green-700 px-5 py-3 font-[SamimBold] text-[16px] transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50 max-2xl:text-[14px]"
+        >
+          تایید درخواست
+        </button>
+      </div>
     </div>
   );
 }
